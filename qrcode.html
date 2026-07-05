@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zerui Quan - QR Code</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(29, 185, 84, 0.3);
+        }
+
+        h1 {
+            color: #1DB954;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        p {
+            color: #b3b3b3;
+            margin-bottom: 30px;
+        }
+
+        #qrcode {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 0 auto 30px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 24px;
+            background: #1DB954;
+            color: white;
+            border: none;
+            border-radius: 24px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #1ed760;
+            transform: scale(1.05);
+        }
+
+        .note {
+            color: #888;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Zerui Quan</h1>
+        <p>扫描二维码访问我的音乐主页</p>
+        <div id="qrcode"></div>
+        
+        <div class="button-group">
+            <button onclick="downloadQR()">下载二维码</button>
+            <button onclick="backHome()">返回主页</button>
+        </div>
+        
+        <div class="note">
+            <p>💡 提示：将网页部署到服务器后，请更新下方代码中的URL</p>
+        </div>
+    </div>
+
+    <script>
+        // 生成二维码 - 指向GitHub Pages上的网页
+        const qrURL = "https://quanzerui-tech.github.io/zerui-quan/index.html";
+        
+        const qrcode = new QRCode(document.getElementById("qrcode"), {
+            text: qrURL,
+            width: 256,
+            height: 256,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
+        function downloadQR() {
+            const canvas = document.querySelector("#qrcode canvas");
+            const link = document.createElement("a");
+            link.href = canvas.toDataURL("image/png");
+            link.download = "zerui_quan_qr.png";
+            link.click();
+        }
+
+        function backHome() {
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>
