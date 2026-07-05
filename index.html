@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zerui Quan - Personal Storyteller</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playwrite+ID&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playwrite ID', cursive;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #ffffff;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 背景装饰元素 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(29, 185, 84, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(29, 185, 84, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* 艺术化的顶部装饰 */
+        .top-decoration {
+            margin-bottom: 40px;
+            opacity: 0.6;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .decoration-line {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #1DB954, transparent);
+            margin: 0 auto 20px;
+        }
+
+        .artist-name {
+            font-size: 64px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            color: #1DB954;
+            animation: fadeInDown 1s ease-out;
+            text-transform: none;
+        }
+
+        .bio-section {
+            margin-bottom: 50px;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .bio-text {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #b3b3b3;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #1DB954, transparent);
+            margin: 40px auto;
+            opacity: 0.7;
+        }
+
+        /* 社交媒体链接部分 */
+        .links-section {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 30px;
+            background: rgba(29, 185, 84, 0.08);
+            border: 1.5px solid rgba(29, 185, 84, 0.3);
+            border-radius: 8px;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(29, 185, 84, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .social-link:hover {
+            background: rgba(29, 185, 84, 0.15);
+            border-color: rgba(29, 185, 84, 0.6);
+            color: #1DB954;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(29, 185, 84, 0.15);
+        }
+
+        .social-link:hover::before {
+            left: 100%;
+        }
+
+        .link-icon {
+            margin-right: 12px;
+            font-size: 18px;
+        }
+
+        /* 底部装饰 */
+        .bottom-decoration {
+            margin-top: 50px;
+            opacity: 0.5;
+            font-size: 12px;
+            color: #888;
+            letter-spacing: 1px;
+        }
+
+        /* 动画 */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .artist-name {
+                font-size: 48px;
+                letter-spacing: 1px;
+            }
+
+            .bio-text {
+                font-size: 13px;
+                line-height: 1.7;
+            }
+
+            .social-link {
+                padding: 16px 24px;
+                font-size: 15px;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .artist-name {
+                font-size: 36px;
+            }
+
+            .bio-text {
+                font-size: 12px;
+            }
+
+            .social-link {
+                padding: 14px 20px;
+                font-size: 14px;
+            }
+
+            .link-icon {
+                margin-right: 8px;
+                font-size: 16px;
+            }
+        }
+
+        /* 键盘焦点可访问性 */
+        .social-link:focus {
+            outline: 2px solid #1DB954;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部装饰 -->
+        <div class="top-decoration">
+            <div class="decoration-line"></div>
+        </div>
+
+        <!-- 艺人名字 -->
+        <h1 class="artist-name">Zerui Quan</h1>
+
+        <!-- 个人简介部分 -->
+        <div class="bio-section">
+            <p class="bio-text">Personal storyteller.<br>Introspective songwriter from lived experience.<br>Guitarist in blues / funk / soul.</p>
+        </div>
+
+        <!-- 分隔线 -->
+        <div class="divider"></div>
+
+        <!-- 社交媒体链接 -->
+        <div class="links-section">
+            <a href="https://www.instagram.com/zerui_q/" target="_blank" class="social-link">
+                <span class="link-icon">📷</span>
+                Instagram
+            </a>
+            <a href="https://open.spotify.com/artist/4kTBJTYYCBLUUU0XNkmIrI?si=vL2pOBH1TdK_Mdn8yeYQmw" target="_blank" class="social-link">
+                <span class="link-icon">🎵</span>
+                Spotify
+            </a>
+            <a href="https://music.apple.com/us/artist/zerui-quan/1868490084" target="_blank" class="social-link">
+                <span class="link-icon">🎶</span>
+                Apple Music
+            </a>
+        </div>
+
+        <!-- 底部装饰 -->
+        <div class="bottom-decoration">
+            <p>ZERUI QUAN</p>
+        </div>
+    </div>
+</body>
+</html>
